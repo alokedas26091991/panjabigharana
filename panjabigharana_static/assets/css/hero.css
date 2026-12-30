@@ -1,0 +1,110 @@
+#showcase {
+    isolation: isolate;
+    background: #170d0a;
+    color: #fff7e8;
+    --gold: #f2ce97;
+    --bs-carousel-control-opacity: 1;
+    --bs-carousel-control-hover-opacity: 1
+}
+
+.campaign,
+.campaign picture,
+.campaign img {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+.campaign:focus-visible {
+    outline: 3px solid white;
+    outline-offset: -5px
+}
+
+#showcase button svg {
+    width: 17px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    fill: none
+}
+
+#showcase button {
+    cursor: pointer;
+    color: white;
+    border: 1px solid #ffffff72;
+    border-radius: 50%;
+    background: #130f0b55;
+    width: 44px;
+    height: 44px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: grid;
+    place-items: center
+}
+
+#showcase button:hover {
+    background: #100906aa
+}
+
+#showcase .prev {
+    left: 2%
+}
+
+#showcase .next {
+    right: 2%
+}
+
+#showcase .play {
+    top: auto;
+    bottom: 14px;
+    right: 2%;
+    transform: none;
+    font-size: 15px
+}
+
+#showcase button {
+    width: clamp(30px, 3vw, 44px);
+    height: clamp(30px, 3vw, 44px)
+}
+
+#showcase .prev {
+    left: 1%
+}
+
+#showcase .next {
+    right: 1%
+}
+
+@media(max-width:1024px) {
+
+    #showcase .prev,
+    #showcase .next {
+        top: 88%
+    }
+
+    #showcase .play {
+        right: 1%;
+        bottom: auto;
+        top: 12%;
+        transform: translateY(-50%)
+    }
+}
+
+@media(max-width:650px) {
+
+    #showcase .prev,
+    #showcase .next {
+        top: 50%
+    }
+}
+/* Campaign controls */
+#showcase button {background:rgba(3,10,75,.78);border:1px solid #ffedcaad}
+#showcase button:hover {background:var(--pg-red)}
+#stores.shops {scroll-margin-top:100px}
+@media(max-width:650px){
+ #showcase .prev,#showcase .next {top:35%}
+ #showcase .play {top:7%;right:3%}
+ #showcase .prev {left:3%}
+ #showcase .next {right:3%}
+}

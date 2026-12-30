@@ -1,0 +1,215 @@
+@font-face {
+  font-family: Bengal;
+  src: url('../fonts/NotoSerifBengali-Bold.ttf');
+  font-weight: 700;
+  font-display: swap
+}
+
+:root {
+  --pg-ivory: #fff8ec;
+  --pg-vermilion: #a4191b;
+  --pg-gold: #ffdfa6
+}
+
+.bangla,
+.salute {
+  display: block;
+  letter-spacing: normal;
+  text-transform: none;
+  font: 700 clamp(20px, 1.7vw, 28px)/1.55 Bengal, serif
+}
+
+.bangla {
+  margin-bottom: 6px;
+  color: inherit
+}
+
+.salute {
+  color: var(--pg-gold);
+  text-align: center;
+  margin: 4px auto 28px
+}
+
+.salute:before,
+.salute:after {
+  content: "";
+  display: inline-block;
+  width: min(12vw, 120px);
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+  margin: 0 2vw
+}
+
+.foot:after,
+.page-banner:after {
+  content: "";
+  display: block;
+  background: url('../images/paar.svg') center/auto 100% repeat-x;
+  height: 10px
+}
+
+.foot:after {
+  position: absolute;
+  inset: 0 0 auto
+}
+
+.slide-picker {
+  display: flex;
+  justify-content: center;
+  background: var(--pg-ivory);
+  padding: 8px 0;
+  gap: clamp(0px, 1vw, 14px)
+}
+
+.slide-picker button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--pg-navy);
+  font: 700 13px Manrope, sans-serif;
+  min-height: 42px;
+  width: min(8.8vw, 44px);
+  padding: 0;
+  position: relative
+}
+
+.slide-picker button:after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  left: 28%;
+  right: 28%;
+  height: 2px;
+  background: currentColor;
+  opacity: .18
+}
+
+.slide-picker button[aria-pressed=true],
+.slide-picker button:hover {
+  color: var(--pg-vermilion)
+}
+
+.slide-picker button[aria-pressed=true]:after {
+  opacity: 1;
+  left: 10%;
+  right: 10%
+}
+
+@media(max-width:650px) {
+
+  .salute:before,
+  .salute:after {
+    width: 6vw
+  }
+
+  .slide-picker {
+    padding: 3px 0
+  }
+}
+
+/* Full-width alpana layers. Opacity affects only the artwork. */
+:root {
+  --padma: url('../images/alpana/padma.svg');
+  --lata: url('../images/alpana/lata.svg');
+  --nakshi: url('../images/alpana/nakshi.svg');
+  --shapla: url('../images/alpana/shapla.svg');
+  --chakra: url('../images/alpana/chakra.svg');
+  --alpana-opacity: .04;
+  --alpana-size: clamp(430px, 45vw, 800px);
+}
+
+main {
+  overflow-x: clip
+}
+
+.story,
+.history,
+.shops {
+  --art: var(--lata)
+}
+
+.range,
+.details,
+.voices {
+  --art: var(--padma)
+}
+
+.why,
+.boutiques,
+.tailor {
+  --art: var(--shapla)
+}
+
+.album,
+.craft,
+.reach-us {
+  --art: var(--nakshi)
+}
+
+.story:before,
+.reach-us:before {
+  content: none
+}
+
+:is(.story, .history, .shops, .range, .details, .voices, .why, .boutiques, .tailor, .album, .craft, .reach-us) {
+  isolation: isolate;
+  position: relative;
+}
+
+:is(.story, .history, .shops, .range, .details, .voices, .why, .boutiques, .tailor, .album, .craft, .reach-us)::after,
+.foot::before,
+#enquiry::after,
+.catalog::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: var(--art, var(--chakra)) center center / var(--alpana-size) auto repeat;
+  opacity: var(--alpana-opacity);
+  mask-image: none;
+}
+
+.range::after {
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background-position: center calc(88px - var(--alpana-size) / 2);
+}
+
+.album::after,
+.shops::after,
+.boutiques::after {
+  background-position: center 12%
+}
+
+.tailor::after,
+.voices::after,
+.craft::after,
+.foot::before {
+  filter: brightness(0) invert(1);
+  opacity: .065;
+}
+
+.foot::before {
+  --art: var(--chakra)
+}
+
+#enquiry,
+.catalog {
+  isolation: isolate;
+  --alpana-size: 440px;
+  --alpana-opacity: .055
+}
+
+.catalog::after {
+  --art: var(--lata)
+}
+
+@media(max-width:650px) {
+  :root {
+    --alpana-size: clamp(310px, 92vw, 430px);
+    --alpana-opacity: .075
+  }
+}

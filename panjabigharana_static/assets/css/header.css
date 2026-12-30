@@ -1,0 +1,412 @@
+@media(max-width:767px) {
+    .pg-inner .pg-links {
+        display: none
+    }
+
+    .pg-contacts {
+        justify-content: center;
+        grid-column: 1/-1
+    }
+}
+
+.site-head,
+dialog {
+    font: 650 16px/1.5 Manrope, sans-serif;
+    color: var(--pg-navy);
+    background: var(--pg-white)
+}
+
+.site-head {
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 4px 18px #030a5a12
+}
+
+.head-row,
+.drawer-top,
+.nav,
+.nav button,
+.nav a,
+.menu-open {
+    display: flex;
+    align-items: center
+}
+
+.head-row,
+.drawer-top {
+    justify-content: space-between
+}
+
+.head-row {
+    width: min(92%, 1320px);
+    margin: auto;
+    height: 76px
+}
+
+.brand {
+    display: block;
+    width: 130px;
+    height: 60px;
+    overflow: hidden;
+    scale: 1.2;
+}
+
+.brand img {
+    display: block;
+    width: 152%;
+    margin: -18% 0 0 -26%
+}
+
+.site-head button,
+dialog button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer
+}
+
+.nav {
+    gap: clamp(26px, 3.5vw, 40px)
+}
+
+.nav a,
+.nav button {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    gap: 9px;
+    min-height: 40px;
+    transition: color .2s
+}
+
+.nav a:hover,
+.nav button:hover,
+.nav [aria-expanded=true],
+.nav [aria-current] {
+    color: var(--pg-red)
+}
+
+.nav [aria-current]:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor
+}
+
+.nav svg,
+.menu-open svg {
+    width: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform .25s
+}
+
+.nav [aria-expanded=true] svg {
+    transform: rotate(180deg)
+}
+
+.products {
+    position: relative
+}
+
+.catalog {
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    background: var(--pg-white);
+    padding: 10px;
+    width: 244px;
+    border-radius: 10px;
+    border-top: 3px solid var(--pg-red);
+    box-shadow: 0 12px 36px #030a5a24
+}
+
+.catalog a {
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    justify-content: space-between
+}
+
+.catalog a:hover {
+    background: #030a5a08
+}
+
+.catalog a:after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg)
+}
+
+.catalog small {
+    display: block;
+    padding: 8px 14px;
+    text-align: center;
+    font-size: 15px;
+    text-transform: uppercase;
+    
+}
+
+.nav .contact {
+    background: var(--pg-red);
+    color: white;
+    padding: 0 23px;
+    border-radius: 7px;
+    gap: 18px
+}
+
+.nav .contact:hover {
+    background: var(--pg-navy);
+    color: white
+}
+
+.menu-open {
+    display: none
+}
+
+dialog {
+    border: none;
+    padding: 26px;
+    max-width: min(82vw, 400px);
+    box-sizing: border-box;
+    border-radius: 14px
+}
+
+dialog::backdrop {
+    background: #030a5a66;
+    backdrop-filter: blur(3px)
+}
+
+dialog h2 {
+    font: 700 28px 'Cormorant Garamond', serif;
+    margin: 0
+}
+
+dialog p {
+    font-weight: 500
+}
+
+dialog a {
+    color: var(--pg-red)
+}
+
+dialog .close {
+    font: normal 28px Arial;
+    width: 40px;
+    height: 40px
+}
+
+body:has(dialog[open]) {
+    overflow: hidden
+}
+
+#drawer {
+    margin: 0 0 0 auto;
+    width: 390px;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    padding: 0 22px
+}
+
+.drawer-top {
+    border-bottom: 1px solid #030a5a20;
+    padding: 12px 0
+}
+
+@media(prefers-reduced-motion:no-preference) {
+    #drawer[open] {
+        animation: slide .28s ease-out
+    }
+
+    @keyframes slide {
+        from {
+            transform: translateX(100%)
+        }
+    }
+
+    .catalog:not([hidden]) {
+        animation: appear .18s ease-out
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(-5px)
+        }
+    }
+}
+
+@media(max-width:1024px) {
+    .head-row {
+        height: 70px
+    }
+
+    .brand {
+        width: 100px;
+        height: 57px
+    }
+
+    .menu-open {
+        display: flex;
+        gap: 10px;
+        min-height: 44px
+    }
+
+    .menu-open svg {
+        width: 24px
+    }
+
+    .nav {
+        display: block;
+        padding-top: 12px
+    }
+
+    .nav a,
+    .nav button {
+        width: 100%;
+        font-size: 15px;
+        min-height: 45px;
+        justify-content: space-between;
+        box-sizing: border-box
+    }
+
+    .nav [aria-current]:after {
+        width: 26px
+    }
+
+    .catalog {
+        position: static;
+        width: auto;
+        border: 0;
+        box-shadow: none;
+        background: #030a5a08
+    }
+
+    .catalog a {
+        min-height: 44px
+    }
+
+    .nav .contact {
+        margin-top: 20px
+    }
+}
+
+.nav {
+    gap: clamp(18px, 1.6vw, 30px)
+}
+
+.nav .catalog [aria-current]:after {
+    position: static;
+    width: 7px;
+    height: 7px;
+    background: none
+}
+
+.page-title {
+    font: 700 clamp(32px, 5vw, 58px) 'Cormorant Garamond', serif;
+    color: var(--pg-navy);
+    text-align: center;
+    margin: 9vh 0
+}
+
+#enquiry {
+    width: 460px;
+    max-width: 94vw;
+    padding: 24px 28px
+}
+
+#enquiry .drawer-top {
+    padding-top: 0
+}
+
+#enquiry label {
+    display: block;
+    margin: 14px 0;
+    font-size: 14px
+}
+
+#enquiry input,
+#enquiry textarea,
+#enquiry select {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #030a5a38;
+    border-radius: 7px;
+    background: var(--pg-white);
+    font: 500 16px Manrope, sans-serif;
+    color: inherit
+}
+
+#enquiry textarea {
+    resize: vertical
+}
+
+#enquiry .submit {
+    background: var(--pg-red);
+    color: var(--pg-white);
+    padding: 13px;
+    width: 100%;
+    border-radius: 7px
+}
+
+#enquiry small {
+    display: block;
+    margin: 12px 0;
+    font-weight: 500;
+    overflow-wrap: anywhere
+}
+
+@media(prefers-reduced-motion:no-preference) {
+
+    #drawer[open] .nav>*,
+    .catalog:not([hidden]) a {
+        animation: menuIn .32s ease-out backwards
+    }
+
+    #drawer[open] .nav>:nth-child(2),
+    .catalog a:nth-child(2) {
+        animation-delay: 60ms
+    }
+
+    #drawer[open] .nav>:nth-child(3),
+    .catalog a:nth-child(3) {
+        animation-delay: 110ms
+    }
+
+    #drawer[open] .nav>:nth-child(4) {
+        animation-delay: 160ms
+    }
+
+    #drawer[open] .nav>:nth-child(5) {
+        animation-delay: 210ms
+    }
+
+    #enquiry[open] {
+        animation: appear .25s ease-out
+    }
+
+    @keyframes menuIn {
+        from {
+            opacity: 0;
+            transform: translateX(14px)
+        }
+    }
+}
+@media (min-width:1025px) {
+  #catalog:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:520px;left:auto;right:-110px;max-height:65vh;overflow:auto}
+  #catalog small {grid-column:1/-1}
+  #catalog a {min-height:44px;white-space:normal;line-height:1.3}
+}
+#catalog a {white-space:normal}
